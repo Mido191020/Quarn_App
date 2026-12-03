@@ -1,138 +1,42 @@
-Here's the updated README with the new features and project structure:
+# Quran App
 
----
+An Express and Pug application for browsing Quran-related content, including Surahs, Ayahs, Juz, and bookmarks. MongoDB data is accessed through Mongoose. The repository also contains CSV/data import utilities and Tailwind CSS source.
 
-# Quran_App
+## Requirements
 
-## Project Overview
-The Quran_App is a project aimed at providing a seamless and respectful digital experience for exploring the holy book of Islam. Whether you're a scholar, student, or simply seeking spiritual guidance, our app offers the tools you need for your journey.
+- Node.js and npm.
+- MongoDB, either local or hosted.
 
+## Configure
 
-## Screenshot
-![Quran_App Screenshot](https://github.com/Mido191020/Quarn_App/blob/main/Screenshot%202024-07-19%20075652.png)
+The app loads `config.env` from the project root. To use a non-default database, set:
 
-
-## Features
-
-### Completed Tasks
-- **Set Up Basic Routes:**
-  - Created routes for accessing different parts of the Quran, including Surahs, Juz, and specific Ayahs.
-- **Create Basic Controllers:**
-  - Implemented controllers to handle requests and responses for each route, ensuring data is correctly fetched and displayed.
-- **Develop Simple UI:**
-  - Designed a user-friendly interface with navigation links to different sections of the Quran.
-  - Implemented a basic layout for the homepage with links to Quran API, Juz page, Surahs page, and Ayah page.
-- **Bookmark Feature:**
-  - Implemented a feature allowing users to bookmark specific Ayahs.
-  - Added a simple UI for managing bookmarks.
-  - Integrated bookmark functionality into the controllers.
-
-## Module Schema
-We have organized the project into modules to ensure scalability and maintainability. Below is an outline of the module schema:
-
-- **Routes Module:**
-  - Contains route definitions for different endpoints (e.g., /quran, /juz, /surahs, /ayah).
-- **Controllers Module:**
-  - Contains controller functions that handle business logic for each route.
-- **Views Module:**
-  - Contains Pug templates for rendering HTML pages.
-  - Includes a layout template and specific page templates for each section of the app.
-- **Public Module:**
-  - Contains static assets such as CSS, JavaScript, and images.
-
-## Directory Structure
-The directory structure for the project is as follows:
-
-```
-Quran_App/
-├── .gitignore
-├── app.js
-├── bin/
-│   └── www
-├── combined.log
-├── config.env
-├── controllers/
-│   ├── AyahController.js
-│   ├── bookmarkController.js
-│   ├── juzController.js
-│   ├── surahController.js
-├── convertCsvToJson.js
-├── error.log
-├── importData.js
-├── middlewares/
-│   └── logger.js
-├── models/
-│   ├── ayahModels.js
-│   ├── bookmarkModels.js
-│   ├── JuzModels.js
-│   ├── surahModels.js
-├── node_modules/
-├── package-lock.json
-├── package.json
-├── public/
-│   ├── images/
-│   ├── javascripts/
-│   │   └── bookmark.js
-│   ├── stylesheets/
-│   │   ├── output.css
-│   │   └── style.css
-├── README.md
-├── routes/
-│   ├── Ayahs.js
-│   ├── Bookmarks.js
-│   ├── home.js
-│   ├── juz.js
-│   ├── Surahs.js
-├── src/
-│   └── input.css
-├── tailwind.config.js
-├── The Quran Dataset.json
-├── views/
-│   ├── ayah.pug
-│   ├── error.pug
-│   ├── index.pug
-│   ├── layout.pug
-│   ├── search.pug
-│   ├── surahDetail.pug
-│   ├── surahList.pug
+```env
+DATABASE=mongodb://127.0.0.1:27017/quran_app
 ```
 
-## How to Run
+When `DATABASE` is not set, the current application falls back to `mongodb://localhost/inventory_management_app`. Keep local configuration and database credentials out of version control.
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/Mido191020/Quran_App.git
-    cd Quran_App
-    ```
-2. **Install dependencies:**
-    ```bash
-    npm install
-    ```
-3. **Start the server:**
-    ```bash
-    npm start
-    ```
-4. **Access the app:**
-    Open your web browser and go to [http://localhost:3000](http://localhost:3000).
+## Run
 
-## Future Plans
-- Enhance the UI/UX with more interactive elements.
-- Add user authentication for personalized features.
-- Implement a search functionality to quickly find specific verses or topics.
-- Provide multiple translations and interpretations.
+```sh
+npm install
+npm start
+```
 
-## Contributing
-We welcome contributions to the project. Please follow these steps:
+Open `http://localhost:3000`. For development with automatic restarts, run `npm run dev`.
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Open a pull request.
+To rebuild CSS while editing styles:
 
-## License
-This project is licensed under the MIT License.
+```sh
+npm run build:css
+```
 
-Thank you for using the Quran_App! We hope it aids you in your spiritual journey.
+That script watches the Tailwind input and writes `public/stylesheets/output.css`.
 
----
+## Data utilities
+
+- `convertCsvToJson.js` converts source CSV data for use by the application.
+- `importData.js` imports data into MongoDB.
+
+Review the scripts and configure a database before running import operations. There is no automated test script in `package.json`.
